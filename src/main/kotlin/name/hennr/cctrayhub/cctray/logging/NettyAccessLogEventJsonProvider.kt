@@ -1,8 +1,8 @@
 package name.hennr.cctrayhub.cctray.logging
 
 import ch.qos.logback.classic.spi.ILoggingEvent
-import com.fasterxml.jackson.core.JsonGenerator
 import net.logstash.logback.composite.AbstractJsonProvider
+import tools.jackson.core.JsonGenerator
 
 class NettyAccessLogEventJsonProvider : AbstractJsonProvider<ILoggingEvent>() {
 
@@ -16,17 +16,17 @@ class NettyAccessLogEventJsonProvider : AbstractJsonProvider<ILoggingEvent>() {
             val (requestDuration, timestamp, host, referer, useragent) = event.argumentArray.slice(IntRange(5, 10))
             val xForwardedFor = event.argumentArray[10]
 
-            generator.writeObjectField("@timestamp", timestamp)
-            generator.writeObjectField("ip", remoteHost)
-            generator.writeObjectField("method", method)
-            generator.writeObjectField("size", contentLength.toString())
-            generator.writeObjectField("code", statusCode.toString())
-            generator.writeObjectField("@fields.requested_uri", uri)
-            generator.writeObjectField("@fields.elapsed_time", requestDuration)
-            generator.writeObjectField("requested_host", host)
-            generator.writeObjectField("referer", referer)
-            generator.writeObjectField("useragent", useragent)
-            generator.writeObjectField("x-forwarded-for", xForwardedFor)
+            generator.writePOJOProperty("@timestamp", timestamp)
+            generator.writePOJOProperty("ip", remoteHost)
+            generator.writePOJOProperty("method", method)
+            generator.writeStringProperty("size", contentLength.toString())
+            generator.writeStringProperty("code", statusCode.toString())
+            generator.writePOJOProperty("@fields.requested_uri", uri)
+            generator.writePOJOProperty("@fields.elapsed_time", requestDuration)
+            generator.writePOJOProperty("requested_host", host)
+            generator.writePOJOProperty("referer", referer)
+            generator.writePOJOProperty("useragent", useragent)
+            generator.writePOJOProperty("x-forwarded-for", xForwardedFor)
         }
     }
 
