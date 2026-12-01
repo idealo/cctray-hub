@@ -14,7 +14,7 @@ class NettyAccessLogEventJsonProvider : AbstractJsonProvider<ILoggingEvent>() {
         if (event.loggerName == NETTY_ACCESS_LOGGER_NAME) {
             val (remoteHost, method, contentLength, statusCode, uri) = event.argumentArray.slice(IntRange(0, 5))
             val (requestDuration, timestamp, host, referer, useragent) = event.argumentArray.slice(IntRange(5, 10))
-            val forwarded = event.argumentArray[10]
+            val xForwardedFor = event.argumentArray[10]
 
             generator.writeObjectField("@timestamp", timestamp)
             generator.writeObjectField("ip", remoteHost)
@@ -26,7 +26,7 @@ class NettyAccessLogEventJsonProvider : AbstractJsonProvider<ILoggingEvent>() {
             generator.writeObjectField("requested_host", host)
             generator.writeObjectField("referer", referer)
             generator.writeObjectField("useragent", useragent)
-            generator.writeObjectField("Forwarded", forwarded)
+            generator.writeObjectField("x-forwarded-for", xForwardedFor)
         }
     }
 
