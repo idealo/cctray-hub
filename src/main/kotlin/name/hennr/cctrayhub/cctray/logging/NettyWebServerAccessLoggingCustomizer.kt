@@ -18,7 +18,7 @@ class NettyWebServerAccessLoggingCustomizer: WebServerFactoryCustomizer<NettyRea
         factory.addServerCustomizers(NettyServerCustomizer { httpServer: HttpServer ->
             httpServer.accessLog(true) { logArguments: AccessLogArgProvider ->
                 val remoteHost = (logArguments.remoteAddress() as? InetSocketAddress)?.address ?: InetSocketAddress("unknown", 6666)
-                AccessLog.create("remoteHost={}, method={}, size={}, code={}, uri={}, duration={}, timestamp={}, host={}, referer={}, user-agent={}, forwarded={}",
+                AccessLog.create("remoteHost={}, method={}, size={}, code={}, uri={}, duration={}, timestamp={}, host={}, referer={}, user-agent={}, x-forwarded-for={}",
                     remoteHost,
                     logArguments.method(),
                     logArguments.contentLength(),
@@ -29,7 +29,7 @@ class NettyWebServerAccessLoggingCustomizer: WebServerFactoryCustomizer<NettyRea
                     logArguments.requestHeader("host"),
                     logArguments.requestHeader("referer"),
                     logArguments.requestHeader("user-agent"),
-                    logArguments.requestHeader("Forwarded")
+                    logArguments.requestHeader("X-Forwarded-For")
                 )
             }
         })
