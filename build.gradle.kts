@@ -3,8 +3,8 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
 	id("org.springframework.boot") version "3.5.16"
 	id("io.spring.dependency-management") version "1.1.7"
-	id("org.jetbrains.kotlin.jvm") version "1.9.25"
-	id("org.jetbrains.kotlin.plugin.spring") version "1.9.25"
+	id("org.jetbrains.kotlin.jvm") version "2.2.21"
+	id("org.jetbrains.kotlin.plugin.spring") version "2.2.21"
 	id("com.adarshr.test-logger") version "4.0.0"
 //	id("org.graalvm.buildtools.native") version "0.10.3"
 }
@@ -52,11 +52,9 @@ dependencies {
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 }
 
-tasks.withType<KotlinCompile> {
-    kotlinOptions {
-        freeCompilerArgs = listOf(
-            "-Xjsr305=strict", "-Xbackend-threads=2"
-        )
+tasks.withType<KotlinCompile>().configureEach {
+    compilerOptions {
+        freeCompilerArgs.addAll("-Xjsr305=strict", "-Xbackend-threads=2")
     }
 }
 
